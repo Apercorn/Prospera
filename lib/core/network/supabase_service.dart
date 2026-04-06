@@ -1,0 +1,18 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+class SupabaseService {
+  SupabaseService._();
+
+  static SupabaseClient get client => Supabase.instance.client;
+
+  static Future<void> initialize({
+    required String url,
+    required String anonKey,
+  }) async {
+    await Supabase.initialize(url: url, anonKey: anonKey);
+  }
+
+  static bool get isAuthenticated => client.auth.currentUser != null;
+
+  static User? get currentUser => client.auth.currentUser;
+}
